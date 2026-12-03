@@ -14,6 +14,38 @@ interface KnowledgeChunk {
 
 const KNOWLEDGE_BASE: KnowledgeChunk[] = [
   {
+    id: "team-and-modules",
+    title: "Project Team, Academic Guide & 5 Core Modules",
+    category: "architecture",
+    keywords: ["team", "author", "sanjay", "natesa", "ajay", "divya", "voves", "vinoth", "simats", "guide", "modules", "stages", "pipeline", "gate", "cwe-798", "cis 4.1"],
+    content: `SentinelOps: Autonomous Self-Healing DevSecOps and Multi-Repo CI/CD Platform
+Project Team:
+- Sanjay Kumar D (192421144)
+- Natesa Krishnan V (192511311)
+- S Ajay Kumar (192525410)
+- Divya Prakash K (192521201)
+- Voves Vijayakumar Jayanthi (192572029)
+Guided by: Dr. Vinoth D, Professor, CSE, SIMATS Engineering
+
+4-Stage On-Demand Pipeline:
+1. Code ingestion (GitHub API: retrieves raw files, branch, and commit)
+2. OSV CVE scan (live OSV.dev querybatch for PyPI & npm + CWE-798 regex secret rules for OpenAI, GitHub, AWS, Resend keys + Dockerfile CIS 4.1 / CWE-250 non-root USER check)
+3. Cloud deployment (GitHub Pages and Render Cloud)
+4. Report generation (saved in pipeline_history.json with copy-paste fix commands like pip install fastapi>=0.115.6 or git rm --cached)
+
+Security Gate Rules:
+- Critical findings: Block deployment
+- High findings: Allow deployment with warnings
+- Clean runs: Deploy successfully
+
+5 Core System Modules:
+1. Infrastructure and GitOps Foundation (Catalog Flask, Orders Go, Payments Node.js, API Gateway Envoy, non-root Dockerfiles, Kustomize overlays, ArgoCD)
+2. Secure Supply Chain and Admission Control (GitHub Actions, Cosign signing, ghcr.io, Kyverno admission policies)
+3. Observability and Progressive Delivery (Overview KPIs, 1h request/error-rate chart, Canary 100% Synced, GitHub Feed)
+4. Autoscaling, Self-Healing and Chaos (KEDA, pod restarts, Chaos Lab, Incidents triage)
+5. Cost Intelligence and Operator Console (Costs in INR, History table with report modal, Security Center, Audit Log, Supabase Auth, Shop)`,
+  },
+  {
     id: "overview",
     title: "SentinelOps Platform Overview & Mission",
     category: "architecture",

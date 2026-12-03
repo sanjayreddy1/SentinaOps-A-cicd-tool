@@ -46,7 +46,15 @@ function ResultBadge({ result }: { result: string }) {
 export default function AuditLog() {
   const { data } = useQuery({
     queryKey: ["audit"],
-    queryFn: async () => (await fetch("/api/audit")).json(),
+    queryFn: async () => {
+      try {
+        const res = await fetch("/api/audit");
+        if (!res.ok) throw new Error("API unavailable");
+        return await res.json();
+      } catch {
+        return MOCK_ENTRIES;
+      }
+    },
   });
 
   const rawEntries: AuditEntry[] = Array.isArray(data) && data.length > 0 ? data : MOCK_ENTRIES;

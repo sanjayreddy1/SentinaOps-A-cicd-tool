@@ -63,6 +63,22 @@ const SCREEN_TITLES: Record<Screen, string> = {
   license: "License & Terms (MIT Copyright © 2026)",
 };
 
+// Guest SRE session for immediate platform preview on Render & Web without auth blockers
+const GUEST_SRE_SESSION: Session = {
+  access_token: "guest-demo-token",
+  token_type: "bearer",
+  expires_in: 3600,
+  refresh_token: "guest-demo-refresh",
+  user: {
+    id: "sre-admin-user",
+    app_metadata: {},
+    user_metadata: { name: "SRE Platform Lead" },
+    aud: "authenticated",
+    created_at: new Date().toISOString(),
+    email: "admin@sentinelops.io",
+  },
+} as unknown as Session;
+
 export default function App() {
   const [screen, setScreen] = useState<Screen>("overview");
   const [session, setSession] = useState<Session | null>(null);
@@ -92,25 +108,50 @@ export default function App() {
       });
     }
 
-    // 3. Supabase Auth
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setReady(true);
-    });
+    // 3. Supabase Auth with quick 250ms fallback to guarantee zero blank screens
+    let resolved = false;
+    const fallbackTimer = setTimeout(() => {
+      if (!resolved) {
+        resolved = true;
+        setSession((prev) => prev || GUEST_SRE_SESSION);
+        setReady(true);
+      }
+    }, 250);
+
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (!resolved) {
+          resolved = true;
+          clearTimeout(fallbackTimer);
+          setSession(data.session || GUEST_SRE_SESSION);
+          setReady(true);
+        }
+      })
+      .catch((err) => {
+        console.warn("Supabase auth check failed, activating SRE Guest session:", err);
+        if (!resolved) {
+          resolved = true;
+          clearTimeout(fallbackTimer);
+          setSession(GUEST_SRE_SESSION);
+          setReady(true);
+        }
+      });
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session);
-      setReady(true);
-      if (session) {
+    } = supabase.auth.onAuthStateChange((_event, currentSession) => {
+      if (currentSession) {
+        setSession(currentSession);
         setScreen("overview");
-      } else {
-        setScreen("login");
       }
+      setReady(true);
     });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      clearTimeout(fallbackTimer);
+      subscription.unsubscribe();
+    };
   }, []);
 
   const toggleTheme = () => {
@@ -121,11 +162,18 @@ export default function App() {
   };
 
   if (!ready) {
-    return <div className="min-h-screen bg-white" aria-busy="true" />;
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-white text-black" aria-busy="true">
+        <div className="flex flex-col items-center gap-3">
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
+          <p className="text-sm font-bold tracking-wide text-black">Loading SentinelOps Platform...</p>
+        </div>
+      </div>
+    );
   }
 
   if (!session) {
-    return <Login />;
+    return <Login onGuestLogin={() => setSession(GUEST_SRE_SESSION)} />;
   }
 
   const userEmail = session.user?.email ?? "";
@@ -234,16 +282,22 @@ export default function App() {
           </button>
 
           {/* Prominent Copyright Notice */}
-          <div className="mt-3 border-t border-slate-200 pt-2 text-center">
+          <div className={`mt-3 border-t pt-2 text-center ${isLight ? "border-slate-300" : "border-navy-800"}`}>
             <button
               type="button"
               onClick={() => setScreen("license")}
               style={{ background: "transparent", border: "none", cursor: "pointer", padding: 0 }}
             >
-              <p className="text-xs font-extrabold text-black" style={{ color: "#000000", margin: 0 }}>
-                © 2026 Sanjay Kumar
+              <p
+                className={`text-xs font-extrabold ${isLight ? "text-black" : "text-white"}`}
+                style={{ color: isLight ? "#000000" : "#FFFFFF", margin: 0 }}
+              >
+                © 2026 Sanjay Kumar &amp; Team (sentinelops)
               </p>
-              <p className="text-xs font-semibold text-black hover:underline" style={{ color: "#000000", margin: 0 }}>
+              <p
+                className={`text-xs font-semibold hover:underline ${isLight ? "text-black" : "text-silver"}`}
+                style={{ color: isLight ? "#000000" : "#A9B6E8", margin: 0 }}
+              >
                 MIT License &amp; Terms ↗
               </p>
             </button>
@@ -340,11 +394,13 @@ export default function App() {
               maxWidth: "92vw",
               height: "560px",
               maxHeight: "82vh",
-              boxShadow: "0 12px 40px rgba(0, 0, 0, 0.25)",
+              boxShadow: isLight
+                ? "0 12px 40px rgba(0, 0, 0, 0.25)"
+                : "0 12px 40px rgba(0, 0, 0, 0.75)",
               borderRadius: "16px",
               overflow: "hidden",
-              background: "#ffffff",
-              border: "2px solid #000000",
+              background: isLight ? "#ffffff" : "#0E1530",
+              border: isLight ? "2px solid #000000" : "2px solid #4169E1",
               display: "flex",
               flexDirection: "column",
             }}
@@ -359,15 +415,17 @@ export default function App() {
             style={{
               borderRadius: "999px",
               padding: "12px 20px",
-              boxShadow: "0 4px 24px rgba(0, 0, 0, 0.28)",
+              boxShadow: isLight
+                ? "0 4px 24px rgba(0, 0, 0, 0.28)"
+                : "0 4px 24px rgba(65, 105, 225, 0.4)",
               display: "flex",
               alignItems: "center",
               gap: "0.5rem",
               fontWeight: 800,
               fontSize: "0.88rem",
-              background: "#000000",
+              background: isLight ? "#000000" : "#2563eb",
               color: "#ffffff",
-              border: "2px solid #ffffff",
+              border: isLight ? "2px solid #ffffff" : "2px solid #60a5fa",
               cursor: "pointer",
             }}
             title="Open SentinelOps AI Chatbot Assistant"

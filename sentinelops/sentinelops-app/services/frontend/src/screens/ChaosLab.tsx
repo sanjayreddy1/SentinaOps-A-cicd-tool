@@ -49,7 +49,15 @@ function ResultBadge({ result }: { result: string }) {
 export default function ChaosLab() {
   const { data } = useQuery({
     queryKey: ["chaos-experiments"],
-    queryFn: async () => (await fetch("/api/chaos/experiments")).json(),
+    queryFn: async () => {
+      try {
+        const res = await fetch("/api/chaos/experiments");
+        if (!res.ok) throw new Error("API unavailable");
+        return await res.json();
+      } catch {
+        return MOCK_EXPERIMENTS;
+      }
+    },
   });
 
   const rawExperiments = Array.isArray(data) ? data : data ? [data] : [];

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import LiveAppPreview from "./LiveAppPreview";
+import { fetchPipelineHistory } from "../utils/pipelineClient";
 
 const badgeFor = (status: string) => {
   switch (status?.toLowerCase()) {
@@ -28,15 +29,7 @@ export default function History() {
 
   const { data: historyData, isLoading } = useQuery({
     queryKey: ["pipeline-history"],
-    queryFn: async () => {
-      try {
-        const res = await fetch("/api/pipeline/history");
-        if (!res.ok) throw new Error("API failed");
-        return await res.json();
-      } catch {
-        return [];
-      }
-    },
+    queryFn: fetchPipelineHistory,
     refetchInterval: 8000,
   });
 

@@ -36,13 +36,13 @@ Professional License Requirements:
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "1.5rem" }}>
       {/* Page Header */}
-      <div style={{ marginBottom: "1.5rem", borderBottom: "1px solid #cbd5e1", paddingBottom: "1rem" }}>
+      <div style={{ marginBottom: "1.5rem", borderBottom: "1px solid var(--border)", paddingBottom: "1rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
           <div>
-            <h1 style={{ fontSize: "1.75rem", fontWeight: 800, color: "#000000", margin: 0, display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <h1 style={{ fontSize: "1.75rem", fontWeight: 800, margin: 0, display: "flex", alignItems: "center", gap: "0.5rem" }}>
               <span>⚖️</span> SentinelOps License &amp; Terms
             </h1>
-            <p style={{ marginTop: "0.35rem", fontSize: "0.95rem", fontWeight: 600, color: "#000000" }}>
+            <p style={{ marginTop: "0.35rem", fontSize: "0.95rem", fontWeight: 600, opacity: 0.8 }}>
               Official Open Source MIT License with Professional Compliance Standards
             </p>
           </div>
@@ -62,21 +62,19 @@ Professional License Requirements:
       <div
         className="card"
         style={{
-          background: "#ffffff",
-          border: "2px solid #000000",
           borderRadius: "10px",
           padding: "1.25rem 1.5rem",
           marginBottom: "1.5rem",
-          boxShadow: "0 2px 8px rgba(0, 0, 0, 0.08)",
+          borderLeft: "4px solid var(--primary)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
-          <span style={{ fontSize: "1.8rem", color: "#000000" }}>©</span>
+          <span style={{ fontSize: "1.8rem" }}>©</span>
           <div>
-            <h2 style={{ fontSize: "1.15rem", fontWeight: 800, color: "#000000", margin: 0 }}>
+            <h2 style={{ fontSize: "1.15rem", fontWeight: 800, margin: 0 }}>
               Copyright © 2026 Sanjay Kumar and Team (sentinelops)
             </h2>
-            <p style={{ margin: "0.25rem 0 0 0", fontSize: "0.85rem", fontWeight: 600, color: "#000000" }}>
+            <p style={{ margin: "0.25rem 0 0 0", fontSize: "0.85rem", fontWeight: 600, opacity: 0.8 }}>
               All Rights Reserved · Licensed under the terms of the MIT License
             </p>
           </div>
@@ -89,13 +87,30 @@ Professional License Requirements:
         </div>
       </div>
 
+      {/* Project Team & Academic Guidance Card */}
+      <div className="card" style={{ padding: "1.25rem 1.5rem", marginBottom: "1.5rem" }}>
+        <h3 style={{ fontSize: "1rem", fontWeight: 800, margin: "0 0 0.75rem" }}>
+          🎓 SentinelOps: Autonomous Self-Healing DevSecOps &amp; Multi-Repo CI/CD Platform
+        </h3>
+        <p style={{ fontSize: "0.82rem", fontWeight: 600, margin: "0 0 0.75rem", opacity: 0.85 }}>
+          Guided by: Dr. Vinoth D, Professor, CSE, SIMATS Engineering
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.5rem", fontSize: "0.8rem" }}>
+          <div>• Sanjay Kumar D (192421144)</div>
+          <div>• Natesa Krishnan V (192511311)</div>
+          <div>• S Ajay Kumar (192525410)</div>
+          <div>• Divya Prakash K (192521201)</div>
+          <div>• Voves Vijayakumar Jayanthi (192572029)</div>
+        </div>
+      </div>
+
       {/* License Summary Cards */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1rem", marginBottom: "1.5rem" }}>
-        <div className="card" style={{ padding: "1rem", border: "1px solid #cbd5e1" }}>
-          <h3 style={{ fontSize: "0.9rem", fontWeight: 800, color: "#000000", margin: "0 0 0.5rem" }}>
+        <div className="card" style={{ padding: "1rem" }}>
+          <h3 style={{ fontSize: "0.9rem", fontWeight: 800, margin: "0 0 0.5rem", color: "#16a34a" }}>
             ✓ Permitted
           </h3>
-          <ul style={{ margin: 0, paddingLeft: "1.2rem", fontSize: "0.8rem", color: "#000000", lineHeight: "1.6" }}>
+          <ul style={{ margin: 0, paddingLeft: "1.2rem", fontSize: "0.8rem", lineHeight: "1.6" }}>
             <li>Commercial &amp; Private Use</li>
             <li>Modification &amp; Distribution</li>
             <li>Sublicensing &amp; Merging</li>
@@ -103,22 +118,22 @@ Professional License Requirements:
           </ul>
         </div>
 
-        <div className="card" style={{ padding: "1rem", border: "1px solid #cbd5e1" }}>
-          <h3 style={{ fontSize: "0.9rem", fontWeight: 800, color: "#000000", margin: "0 0 0.5rem" }}>
+        <div className="card" style={{ padding: "1rem" }}>
+          <h3 style={{ fontSize: "0.9rem", fontWeight: 800, margin: "0 0 0.5rem", color: "#ca8a04" }}>
             ⚠️ Conditions
           </h3>
-          <ul style={{ margin: 0, paddingLeft: "1.2rem", fontSize: "0.8rem", color: "#000000", lineHeight: "1.6" }}>
+          <ul style={{ margin: 0, paddingLeft: "1.2rem", fontSize: "0.8rem", lineHeight: "1.6" }}>
             <li>Include Copyright Notice © 2026</li>
             <li>Include Original MIT License Text</li>
             <li>Retain Attribution in All Copies</li>
           </ul>
         </div>
 
-        <div className="card" style={{ padding: "1rem", border: "1px solid #cbd5e1" }}>
-          <h3 style={{ fontSize: "0.9rem", fontWeight: 800, color: "#000000", margin: "0 0 0.5rem" }}>
+        <div className="card" style={{ padding: "1rem" }}>
+          <h3 style={{ fontSize: "0.9rem", fontWeight: 800, margin: "0 0 0.5rem", color: "#dc2626" }}>
             ✕ Limitations
           </h3>
-          <ul style={{ margin: 0, paddingLeft: "1.2rem", fontSize: "0.8rem", color: "#000000", lineHeight: "1.6" }}>
+          <ul style={{ margin: 0, paddingLeft: "1.2rem", fontSize: "0.8rem", lineHeight: "1.6" }}>
             <li>No Warranty Provided ("As-Is")</li>
             <li>No Liability for Damages</li>
             <li>No Unauthorized Endorsement</li>
@@ -127,13 +142,13 @@ Professional License Requirements:
       </div>
 
       {/* Raw License Body */}
-      <div className="card" style={{ padding: "1.5rem", border: "1px solid #cbd5e1", background: "#f8fafc" }}>
+      <div className="card" style={{ padding: "1.5rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.75rem" }}>
-          <span style={{ fontSize: "0.75rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "1px", color: "#000000" }}>
+          <span style={{ fontSize: "0.75rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "1px", opacity: 0.8 }}>
             LICENSE FILE CONTENT
           </span>
-          <span style={{ fontSize: "0.75rem", color: "#000000", fontWeight: 600 }}>
-            c:/Users/sanja/OneDrive/Desktop/cloud cap/LICENSE
+          <span style={{ fontSize: "0.75rem", fontWeight: 600, opacity: 0.7 }}>
+            LICENSE (c:/Users/sanja/OneDrive/Desktop/cloud cap/LICENSE)
           </span>
         </div>
         <pre
@@ -144,11 +159,8 @@ Professional License Requirements:
             fontFamily: "var(--font-mono)",
             fontSize: "0.82rem",
             lineHeight: "1.6",
-            color: "#000000",
-            background: "#ffffff",
             padding: "1rem",
             borderRadius: "6px",
-            border: "1px solid #cbd5e1",
           }}
         >
           {licenseText}

@@ -90,14 +90,14 @@ export default function Shop({ onBack }: { onBack: () => void }) {
   );
 
   return (
-    <div className="min-h-screen pb-32" style={{ color: "#000000" }}>
+    <div className="min-h-screen pb-32">
       {/* Back link */}
       <div className="px-6 pt-4">
         <button
           type="button"
           className="btn btn-secondary btn-sm"
           onClick={onBack}
-          style={{ fontWeight: 700, color: "#000000", borderColor: "#000000" }}
+          style={{ fontWeight: 700 }}
         >
           ← Back to Console Overview
         </button>
@@ -105,23 +105,20 @@ export default function Shop({ onBack }: { onBack: () => void }) {
 
       {/* Hero banner */}
       <div className="mx-auto max-w-5xl px-6 pt-6">
-        <div
-          className="rounded-2xl border border-slate-300 bg-white px-8 py-8 shadow-sm"
-          style={{ background: "#ffffff", borderColor: "#cbd5e1" }}
-        >
+        <div className="card px-8 py-8 shadow-sm">
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="text-3xl font-extrabold text-black" style={{ color: "#000000", margin: 0 }}>
+              <h1 className="text-3xl font-extrabold" style={{ margin: 0 }}>
                 SentinelOps Platform Store
               </h1>
               <span className="badge badge-royal" style={{ fontSize: "0.8rem", padding: "4px 10px" }}>
                 Cloud Native Add-ons
               </span>
             </div>
-            <p className="text-base font-bold text-black" style={{ color: "#000000" }}>
+            <p className="text-base font-bold">
               Enterprise DevSecOps Extensions &amp; Autonomous Cloud Infrastructure Modules
             </p>
-            <p className="max-w-2xl text-sm font-medium text-black" style={{ color: "#000000" }}>
+            <p className="max-w-2xl text-sm font-medium opacity-80">
               Extend your SentinelOps cluster with automated CVE remediation, Kyverno admission controls, SRE incident auto-rollback bots, and FinOps right-sizing. All billing in INR.
             </p>
           </div>
@@ -130,7 +127,7 @@ export default function Shop({ onBack }: { onBack: () => void }) {
 
       {/* Product grid */}
       <div className="mx-auto max-w-5xl px-6 py-8">
-        <h2 className="mb-6 text-sm font-bold uppercase tracking-widest text-black" style={{ color: "#000000" }}>
+        <h2 className="mb-6 text-sm font-bold uppercase tracking-widest opacity-80">
           Available Platform Modules &amp; Subscriptions
         </h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -139,21 +136,9 @@ export default function Shop({ onBack }: { onBack: () => void }) {
               key={p.sku}
               className="card flex flex-col gap-4"
               style={{
-                background: "#ffffff",
-                border: "1px solid #cbd5e1",
                 borderRadius: "12px",
                 padding: "1.5rem",
-                color: "#000000",
-                boxShadow: "0 2px 6px rgba(0,0,0,0.06)",
                 transition: "box-shadow 200ms ease, border-color 200ms ease",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLDivElement).style.borderColor = "#2563eb";
-                (e.currentTarget as HTMLDivElement).style.boxShadow = "0 8px 24px rgba(37,99,235,0.15)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLDivElement).style.borderColor = "#cbd5e1";
-                (e.currentTarget as HTMLDivElement).style.boxShadow = "0 2px 6px rgba(0,0,0,0.06)";
               }}
             >
               {/* Category & Icon */}
@@ -166,19 +151,19 @@ export default function Shop({ onBack }: { onBack: () => void }) {
 
               {/* Info */}
               <div className="flex flex-col gap-1">
-                <h3 className="text-lg font-extrabold text-black" style={{ color: "#000000", margin: 0 }}>
+                <h3 className="text-lg font-extrabold" style={{ margin: 0 }}>
                   {p.name}
                 </h3>
-                <span className="text-xs font-semibold text-black" style={{ color: "#000000" }}>
+                <span className="text-xs font-semibold opacity-70">
                   SKU: {p.sku}
                 </span>
                 <p
-                  className="text-2xl font-black text-black"
-                  style={{ color: "#000000", marginTop: "0.5rem", marginBottom: "0.25rem" }}
+                  className="text-2xl font-black"
+                  style={{ marginTop: "0.5rem", marginBottom: "0.25rem" }}
                 >
                   {p.price.toLocaleString("en-IN")} INR
                 </p>
-                <p className="text-sm font-medium text-black" style={{ color: "#000000", lineHeight: "1.5" }}>
+                <p className="text-sm font-medium opacity-80" style={{ lineHeight: "1.5" }}>
                   {p.description}
                 </p>
               </div>
@@ -187,8 +172,7 @@ export default function Shop({ onBack }: { onBack: () => void }) {
               <div className="mt-auto flex flex-col gap-2 pt-2">
                 {quantities[p.sku] > 0 && (
                   <p
-                    className="text-center text-xs font-bold"
-                    style={{ color: "#16a34a" }}
+                    className="text-center text-xs font-bold text-green-600"
                   >
                     ✓ {quantities[p.sku]} module added to cart
                   </p>
@@ -209,11 +193,13 @@ export default function Shop({ onBack }: { onBack: () => void }) {
 
       {/* Sticky bottom cart bar */}
       <div
-        className="fixed bottom-0 left-0 right-0 z-50 border-t px-6 py-4"
+        className="fixed bottom-0 left-0 right-0 z-50 border-t px-6 py-4 card"
         style={{
-          background: "#ffffff",
-          borderColor: "#cbd5e1",
-          boxShadow: "0 -4px 16px rgba(0,0,0,0.08)",
+          borderRadius: 0,
+          borderLeft: "none",
+          borderRight: "none",
+          borderBottom: "none",
+          boxShadow: "0 -4px 16px rgba(0,0,0,0.12)",
         }}
       >
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4">
@@ -224,9 +210,9 @@ export default function Shop({ onBack }: { onBack: () => void }) {
             >
               {cart} {cart === 1 ? "module" : "modules"} selected
             </span>
-            <span className="text-base font-extrabold text-black" style={{ color: "#000000" }}>
+            <span className="text-base font-extrabold">
               Total:{" "}
-              <span style={{ color: "#000000", textDecoration: "underline" }}>
+              <span style={{ textDecoration: "underline" }}>
                 {totalPrice.toLocaleString("en-IN")} INR
               </span>
             </span>
@@ -240,7 +226,7 @@ export default function Shop({ onBack }: { onBack: () => void }) {
             >
               Checkout ({totalPrice.toLocaleString("en-IN")} INR) →
             </button>
-            <span className="text-xs font-semibold text-black" style={{ color: "#000000" }}>
+            <span className="text-xs font-semibold opacity-70">
               Powered by SentinelOps Payments service · Instant Cluster Activation
             </span>
           </div>

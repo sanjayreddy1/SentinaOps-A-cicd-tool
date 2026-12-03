@@ -69,7 +69,7 @@ const FEATURES = [
   },
 ];
 
-export default function Login() {
+export default function Login({ onGuestLogin }: { onGuestLogin?: () => void }) {
   const [mode, setMode] = useState<"signin" | "create">("signin");
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
@@ -259,6 +259,16 @@ export default function Login() {
                   <button type="submit" className="btn btn-primary btn-block">
                     Sign In
                   </button>
+                  {onGuestLogin && (
+                    <button
+                      type="button"
+                      onClick={onGuestLogin}
+                      className="btn btn-secondary btn-block text-xs font-bold"
+                      style={{ marginTop: "0.25rem" }}
+                    >
+                      ⚡ Continue as SRE Admin (Guest Demo)
+                    </button>
+                  )}
                 </form>
               ) : (
                 /* Create account form */

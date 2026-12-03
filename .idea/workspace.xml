@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="6114bef1-f262-494f-873e-90ba75f7533a" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/build/assets/index-CIxDzUbL.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/assets/index-Cf0g0DHU.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dist/assets/index-CIxDzUbL.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/dist/assets/index-Cf0g0DHU.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/dist/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/dist/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sentinelops/sentinelops-app/services/frontend/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/sentinelops/sentinelops-app/services/frontend/src/App.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sentinelops/sentinelops-app/services/frontend/src/index.css" beforeDir="false" afterPath="$PROJECT_DIR$/sentinelops/sentinelops-app/services/frontend/src/index.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sentinelops/sentinelops-app/services/frontend/src/screens/Costs.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/sentinelops/sentinelops-app/services/frontend/src/screens/Costs.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sentinelops/sentinelops-app/services/frontend/src/screens/License.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/sentinelops/sentinelops-app/services/frontend/src/screens/License.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sentinelops/sentinelops-app/services/frontend/src/screens/Login.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/sentinelops/sentinelops-app/services/frontend/src/screens/Login.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sentinelops/sentinelops-app/services/frontend/src/screens/Shop.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/sentinelops/sentinelops-app/services/frontend/src/screens/Shop.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sentinelops/sentinelops-app/services/frontend/src/utils/supabase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/sentinelops/sentinelops-app/services/frontend/src/utils/supabase.ts" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="130" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="PackageJsonUpdateNotifier">
+    <dismissed value="$PROJECT_DIR$/package.json" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 5,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3MrJt0Yt9lI1IZZX9k7IKi97LME" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "dart.analysis.tool.window.visible": "false",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Users/sanja/OneDrive/Desktop/cloud cap",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-c59985aa861c-c2ffad84badb-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.24374.152" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="6114bef1-f262-494f-873e-90ba75f7533a" name="Changes" comment="" />
+      <created>1796102965237</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796102965237</updated>
+      <workItem from="1796102970697" duration="1222000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

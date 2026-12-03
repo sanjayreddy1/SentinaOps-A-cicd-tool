@@ -1,9 +1,10 @@
 @import "../../../../../build-docs/global(1).css";
 
 /* ==========================================================================
-   SentinelOps - White Background & Pure Black Text Styles
+   SentinelOps - Dual Theme Architecture (Light White & Dark Navy)
    ========================================================================== */
 
+/* ── LIGHT THEME (White Background, Pure Black Text #000000) ── */
 :root,
 [data-theme="light"],
 html:not([data-theme="dark"]) {
@@ -20,7 +21,7 @@ html:not([data-theme="dark"]) {
   --surface-2: #f8fafc;
   --border: #cbd5e1;
   --text: #000000;
-  --text-muted: #000000;
+  --text-muted: #1e293b;
   --link: #1d4ed8;
   --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.25);
 
@@ -46,7 +47,6 @@ html:not([data-theme="dark"]) {
   --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.14);
 }
 
-/* White background theme utility overrides - All Text Pure Black */
 [data-theme="light"] body {
   background-color: #ffffff !important;
   color: #000000 !important;
@@ -59,12 +59,12 @@ html:not([data-theme="dark"]) {
 [data-theme="light"] h5,
 [data-theme="light"] h6,
 [data-theme="light"] p,
-[data-theme="light"] span,
+[data-theme="light"] span:not(.badge):not(.btn *):not(.live-dot),
 [data-theme="light"] label,
 [data-theme="light"] strong,
 [data-theme="light"] b,
-[data-theme="light"] div:not(.badge):not(.btn) {
-  color: #000000;
+[data-theme="light"] li {
+  color: #000000 !important;
 }
 
 [data-theme="light"] .bg-navy-900 {
@@ -75,6 +75,7 @@ html:not([data-theme="dark"]) {
 [data-theme="light"] .bg-navy-800 {
   background-color: #ffffff !important;
   border-color: #cbd5e1 !important;
+  color: #000000 !important;
 }
 
 [data-theme="light"] .bg-navy-700 {
@@ -82,22 +83,16 @@ html:not([data-theme="dark"]) {
   color: #000000 !important;
 }
 
-[data-theme="light"] .border-navy-800 {
-  border-color: #cbd5e1 !important;
-}
-
+[data-theme="light"] .border-navy-800,
 [data-theme="light"] .border-navy-700 {
   border-color: #cbd5e1 !important;
 }
 
-[data-theme="light"] .text-silver {
+[data-theme="light"] .text-white:not(.btn):not(.badge):not(.btn *):not(.badge *) {
   color: #000000 !important;
 }
 
-[data-theme="light"] .text-white {
-  color: #000000 !important;
-}
-
+[data-theme="light"] .text-silver,
 [data-theme="light"] .text-gray-400,
 [data-theme="light"] .text-gray-500,
 [data-theme="light"] .text-gray-200,
@@ -208,4 +203,243 @@ html:not([data-theme="dark"]) {
 [data-theme="light"] .btn-white:hover {
   background: #1e293b !important;
   color: #ffffff !important;
+}
+
+/* ==========================================================================
+   ── DARK THEME (Deep Navy Background #070B1A, Crisp White #FFFFFF) ──
+   ========================================================================== */
+[data-theme="dark"] {
+  --background: #070B1A;
+  --foreground: #FFFFFF;
+  --primary: #4169E1;
+  --primary-foreground: #FFFFFF;
+  --secondary: #0E1530;
+  --secondary-foreground: #FFFFFF;
+  --destructive: #DC2626;
+  --muted: #101938;
+  --muted-foreground: #A9B6E8;
+  --ring: #4169E1;
+  --radius: 10px;
+
+  --so-navy-900: #070B1A;
+  --so-navy-800: #0E1530;
+  --so-navy-700: #172250;
+  --so-primary-600: #4169E1;
+  --so-primary-500: #6B8CFF;
+  --so-cyan-400: #6B8CFF;
+  --so-violet-500: #4169E1;
+  --so-violet-400: #6B8CFF;
+
+  --so-success: #22C55E;
+  --so-warning: #6B8CFF;
+  --so-danger: #DC2626;
+  --so-info: #3B82F6;
+
+  --so-gray-50: #070B1A;
+  --so-gray-100: #0B1228;
+  --so-gray-200: #101938;
+  --so-gray-300: #23305E;
+  --so-gray-500: #A9B6E8;
+  --so-gray-700: #6B7AB8;
+  --so-gray-900: #FFFFFF;
+
+  --bg: #070B1A;
+  --surface: #0E1530;
+  --surface-2: #101938;
+  --border: #23305E;
+  --text: #FFFFFF;
+  --text-muted: #A9B6E8;
+  --link: #6B8CFF;
+  --focus-ring: 0 0 0 3px rgba(65, 105, 225, 0.55);
+}
+
+[data-theme="dark"] body {
+  background-color: #070B1A !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6,
+[data-theme="dark"] strong,
+[data-theme="dark"] b {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] p,
+[data-theme="dark"] span:not(.badge):not(.btn *):not(.live-dot),
+[data-theme="dark"] label,
+[data-theme="dark"] li {
+  color: #CBD5E1 !important;
+}
+
+[data-theme="dark"] .bg-navy-900 {
+  background-color: #070B1A !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .bg-navy-800 {
+  background-color: #0E1530 !important;
+  border-color: #23305E !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .bg-navy-700 {
+  background-color: #172250 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .border-navy-800,
+[data-theme="dark"] .border-navy-700 {
+  border-color: #23305E !important;
+}
+
+[data-theme="dark"] .text-silver {
+  color: #A9B6E8 !important;
+}
+
+[data-theme="dark"] .text-white {
+  color: #FFFFFF !important;
+}
+
+/* Transform any legacy hardcoded light classes/styles when in dark mode */
+[data-theme="dark"] .text-black {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: #0E1530 !important;
+  color: #FFFFFF !important;
+  border-color: #23305E !important;
+}
+
+[data-theme="dark"] [style*="color: #000000"],
+[data-theme="dark"] [style*="color:#000000"] {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] [style*="background: #ffffff"],
+[data-theme="dark"] [style*="background:#ffffff"] {
+  background: #0E1530 !important;
+  border-color: #23305E !important;
+}
+
+[data-theme="dark"] [style*="background: #f8fafc"],
+[data-theme="dark"] [style*="background:#f8fafc"] {
+  background: #172250 !important;
+  border-color: #23305E !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] [style*="background: #f1f5f9"],
+[data-theme="dark"] [style*="background:#f1f5f9"] {
+  background: #101938 !important;
+  border-color: #23305E !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .card {
+  background: #0E1530 !important;
+  border: 1px solid #23305E !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="dark"] .card:hover {
+  border-color: #4169E1 !important;
+  box-shadow: 0 6px 20px rgba(65, 105, 225, 0.2) !important;
+}
+
+[data-theme="dark"] .input {
+  background: #101938 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #23305E !important;
+}
+
+[data-theme="dark"] .input:focus {
+  border-color: #6B8CFF !important;
+  box-shadow: 0 0 0 3px rgba(107, 140, 255, 0.25) !important;
+}
+
+[data-theme="dark"] .input::placeholder {
+  color: #6B7AB8 !important;
+}
+
+[data-theme="dark"] select.input option {
+  background: #0E1530 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] pre {
+  background: #070B1A !important;
+  color: #A9B6E8 !important;
+  border: 1px solid #23305E !important;
+}
+
+[data-theme="dark"] code {
+  color: #6B8CFF !important;
+}
+
+[data-theme="dark"] table {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] th {
+  background: #101938 !important;
+  color: #FFFFFF !important;
+  border-bottom: 2px solid #23305E !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="dark"] td {
+  border-bottom: 1px solid #172250 !important;
+  color: #CBD5E1 !important;
+}
+
+[data-theme="dark"] .badge-pass {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #4ade80 !important;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .badge-warn {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fbbf24 !important;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .badge-fail {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #f87171 !important;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .badge-royal {
+  background: #4169E1 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .btn-secondary {
+  background: #0E1530 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #4169E1 !important;
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+  background: #4169E1 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .btn-white {
+  background: #FFFFFF !important;
+  color: #070B1A !important;
+  border: 1px solid #FFFFFF !important;
+}
+
+[data-theme="dark"] .btn-white:hover {
+  background: #E2E8F0 !important;
+  color: #070B1A !important;
 }

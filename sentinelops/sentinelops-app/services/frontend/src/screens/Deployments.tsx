@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import LiveAppPreview from "./LiveAppPreview";
+import {
+  executePipelineRun,
+  fetchLatestPipeline,
+  fetchPipelineHistory,
+} from "../utils/pipelineClient";
 
 const badgeFor = (status: string) => {
   switch (status?.toLowerCase()) {
@@ -49,60 +54,49 @@ export default function Deployments() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showPreview, setShowPreview] = useState(false);
 
-  // Fetch current deployments from API
+  // Fetch current deployments from API or local pipeline history
   const { data: depData, isLoading: depLoading } = useQuery({
     queryKey: ["deployments"],
     queryFn: async () => {
       try {
         const res = await fetch("/api/deployments");
         if (!res.ok) throw new Error("API unavailable");
-        return await res.json();
+        const json = await res.json();
+        if (Array.isArray(json) && json.length > 0) return json;
       } catch {
-        return [
-          {
-            service: "SentinaOps-A-cicd-tool",
-            version: "sha-b445675",
-            env: "production",
-            sync_status: "Synced",
-            rollout_state: "Canary (100% Synced)",
-            live_url: "https://sanjayreddy1.github.io/SentinaOps-A-cicd-tool/",
-            status: "Live",
-          },
-        ];
+        // fallback to pipeline history
       }
+      const hist = await fetchPipelineHistory();
+      return hist.map((h) => ({
+        service: h.app_name,
+        version: h.branch,
+        branch: h.branch,
+        env: "production",
+        sync_status: h.deployment?.status === "Blocked" ? "Blocked" : "Synced",
+        rollout_state: h.deployment?.rollout_state || "Canary (100% Synced)",
+        live_url: h.deployment?.live_url,
+        cloud_provider: h.deployment?.cloud_provider,
+        status: h.deployment?.status || "Live",
+      }));
     },
   });
 
   // Fetch latest pipeline run details
   const { data: pipelineData } = useQuery({
     queryKey: ["pipeline-latest"],
-    queryFn: async () => {
-      try {
-        const res = await fetch("/api/pipeline/latest");
-        if (!res.ok) throw new Error("API unavailable");
-        return await res.json();
-      } catch {
-        return null;
-      }
-    },
+    queryFn: fetchLatestPipeline,
     refetchInterval: 10000,
   });
 
-  // Mutation to trigger real-time pipeline run
+  // Mutation to trigger real-time pipeline run (uses FastAPI backend or live client-side OSV/GitHub fallback)
   const pipelineMutation = useMutation({
     mutationFn: async ({ repo, br, target, publish_dir }: { repo: string; br: string; target: string; publish_dir?: string }) => {
-      const res = await fetch("/api/pipeline/run", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          repo_url: repo,
-          branch: br,
-          deploy_target: target,
-          publish_directory: publish_dir || "dist",
-        }),
+      return await executePipelineRun({
+        repo_url: repo,
+        branch: br,
+        deploy_target: target,
+        publish_directory: publish_dir || "dist",
       });
-      if (!res.ok) throw new Error("Pipeline run failed");
-      return await res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["deployments"] });
